@@ -1,0 +1,17 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Lumen for Frigate",
+                "description": "Lumen publishes action messages on an MQTT topic. The Lumen iOS / macOS app subscribes to this topic at boot to react to your automations.\n\nDefault topic: {default_topic}",
+                "data": {
+                    "topic": "MQTT topic"
+                }
+            }
+        },
+        "abort": {
+            "single_instance_allowed": "Only one Lumen integration can be configured at a time.",
+            "mqtt_required": "The Home Assistant MQTT integration must be configured first."
+        }
+    }
+}

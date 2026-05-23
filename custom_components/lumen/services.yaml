@@ -1,0 +1,161 @@
+# Service definitions for the Lumen for Frigate integration.
+# These show up in HA's Developer Tools → Services with autocomplete.
+
+open_camera:
+  name: Open camera
+  description: Open the Lumen app on the specified camera detail view.
+  fields:
+    camera:
+      name: Camera
+      description: Frigate camera key (e.g. "front_door").
+      required: true
+      example: front_door
+      selector:
+        text:
+
+dismiss_all:
+  name: Dismiss all notifications
+  description: Clear every delivered Lumen notification from the device.
+
+ping:
+  name: Ping
+  description: Round-trip sanity check — Lumen logs "alive" if it received the message.
+
+start_call:
+  name: Start 2-way audio call
+  description: Open a two-way-audio session with the specified camera (Pro feature).
+  fields:
+    camera:
+      name: Camera
+      description: Frigate camera key.
+      required: true
+      example: front_door
+      selector:
+        text:
+
+end_call:
+  name: End active call
+  description: Hang up any in-progress 2-way audio call.
+
+set_detect:
+  name: Set detection
+  description: Toggle Frigate detection on/off for a camera (forwarded to Frigate API).
+  fields:
+    camera:
+      name: Camera
+      required: true
+      example: front_door
+      selector:
+        text:
+    enabled:
+      name: Enabled
+      required: true
+      selector:
+        boolean:
+
+set_recording:
+  name: Set recording
+  description: Toggle Frigate recording on/off for a camera.
+  fields:
+    camera:
+      name: Camera
+      required: true
+      example: front_door
+      selector:
+        text:
+    enabled:
+      name: Enabled
+      required: true
+      selector:
+        boolean:
+
+set_snapshots:
+  name: Set snapshots
+  description: Toggle Frigate snapshot generation on/off for a camera.
+  fields:
+    camera:
+      name: Camera
+      required: true
+      example: front_door
+      selector:
+        text:
+    enabled:
+      name: Enabled
+      required: true
+      selector:
+        boolean:
+
+set_audio:
+  name: Set audio detection
+  description: Toggle Frigate audio detection on/off for a camera.
+  fields:
+    camera:
+      name: Camera
+      required: true
+      example: front_door
+      selector:
+        text:
+    enabled:
+      name: Enabled
+      required: true
+      selector:
+        boolean:
+
+facetime:
+  name: Start FaceTime
+  description: Open FaceTime to the specified contact / number / email on the iOS device.
+  fields:
+    target:
+      name: Target
+      description: Phone number (e.g. "+33600000000") or email (e.g. "user@example.com").
+      required: true
+      example: "+33600000000"
+      selector:
+        text:
+
+play_clip:
+  name: Play clip
+  description: Open the Lumen app on the clip player for a specific Frigate event.
+  fields:
+    event_id:
+      name: Event ID
+      description: Frigate event ID (e.g. "1748005743.123456-abcdef").
+      required: true
+      example: "1748005743.123456-abcdef"
+      selector:
+        text:
+
+toggle_dnd:
+  name: Toggle Do Not Disturb
+  description: Mute Lumen notifications for a duration (minutes).
+  fields:
+    duration:
+      name: Duration (minutes)
+      description: 0 = unmute, any positive integer = mute for N minutes.
+      required: true
+      example: 30
+      selector:
+        number:
+          min: 0
+          max: 1440
+          step: 1
+          unit_of_measurement: min
+
+set_layout:
+  name: Set camera grid layout
+  description: Change the camera grid column count on the Lumen Home screen.
+  fields:
+    cols:
+      name: Columns
+      description: 1, 2, 3, or 4.
+      required: true
+      example: 2
+      selector:
+        number:
+          min: 1
+          max: 4
+          step: 1
+
+refresh:
+  name: Refresh
+  description: Trigger Lumen to re-fetch cameras, events, and stats from Frigate.
