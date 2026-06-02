@@ -28,3 +28,6 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+          # 'lumen' is not (yet) in the home-assistant/brands repo — custom integration.
+          # Submit a brands PR later to drop this ignore.
+          ignore: brands

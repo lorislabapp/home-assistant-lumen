@@ -2,6 +2,5 @@
     "name": "Lumen for Frigate",
     "render_readme": true,
     "homeassistant": "2024.4.0",
-    "iot_class": "local_push",
     "country": ["FR", "US", "DE", "GB", "ES", "IT", "NL", "CA", "AU"]
 }
